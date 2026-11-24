@@ -40,7 +40,6 @@
 | 准备修改文件、提交、推送、处理用户已有改动或创建/清理 worktree | `~/.agent-rules/rules/git-safety.md` |
 | 代码理解、影响分析、重构、代码审查、结构化工具选择 | `~/.agent-rules/rules/code-intelligence.md` |
 | 项目说明、`Reference_myself/`、文档回写、版本归档 | `~/.agent-rules/rules/project-docs.md` |
-| 当前模型是 `xiaomi/mimo-2.5-pro` 且任务包含图片/截图/视觉理解 | `~/.agent-rules/rules/mimo-image-bridge.md` |
 
 ## Repository Notes
 

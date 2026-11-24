@@ -48,7 +48,6 @@
 │   ├── code-intelligence.md
 │   ├── project-init.md
 │   ├── project-docs.md
-│   ├── mimo-image-bridge.md
 │   └── project-types/
 │       ├── programming.md
 │       ├── product-manager.md
@@ -181,7 +180,6 @@ EOF
 | `~/.agent-rules/rules/git-safety.md` | 修改文件、提交、推送、处理用户已有改动 |
 | `~/.agent-rules/rules/code-intelligence.md` | 代码理解、影响分析、重构、代码审查 |
 | `~/.agent-rules/rules/project-docs.md` | `Reference_myself/`、文档回写、版本归档 |
-| `~/.agent-rules/rules/mimo-image-bridge.md` | Mimo Pro 模型处理图片/截图/视觉理解 |
 
 不建议放：
 

@@ -31,6 +31,7 @@
 - Kimi Code
 - Mimo Code
 - opencode
+- Antigravity 桌面版与 CLI
 
 其他 Agent 也可以手动接入，只要它支持读取 `AGENTS.md`、`CLAUDE.md` 或类似入口文件。
 
@@ -100,6 +101,15 @@ cd ~/.agent-rules
 如果你的真实规则目录就是当前仓库 `~/.agent-rules`，通常不需要重新安装，因为 `rules/` 已经在仓库内。需要重新运行脚本的主要场景是：你从其他目录安装、想刷新默认路径下的规则副本，或想让 Mimo Code 等新 Agent 入口进入脚本管理。
 
 ## 手动配置
+
+### Antigravity 桌面版与 CLI
+
+桌面版与 CLI 共用 [Antigravity 专属入口](rules/adapters/antigravity.md)。该入口引用共享规则，并补充三条代码检索与编辑约定。已有旧入口时可运行安装脚本并选择替换。首次手动配置可执行以下命令，然后新开会话。[官方规则说明](https://antigravity.google/docs/rules/)
+
+```sh
+mkdir -p ~/.gemini
+ln -s ~/.agent-rules/rules/adapters/antigravity.md ~/.gemini/AGENTS.md
+```
 
 ### Codex / Kimi Code / Mimo Code / opencode
 

@@ -122,6 +122,10 @@ if ask_yes_no "是否配置 opencode？" "n"; then
   install_symlink "$ROOT/AGENTS.md" "$HOME/.config/opencode/AGENTS.md" "opencode"
 fi
 
+if ask_yes_no "是否配置 Antigravity 桌面版与 CLI？" "n"; then
+  install_symlink "$ROOT/rules/adapters/antigravity.md" "$HOME/.gemini/AGENTS.md" "Antigravity"
+fi
+
 notice ""
 notice "安装流程结束。"
 notice "Agent rules: $ROOT"

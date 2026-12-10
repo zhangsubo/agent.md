@@ -240,7 +240,7 @@ Reference_myself/
 本仓库不作为 skills 的中央仓库。推荐用独立的 skills 管理系统维护：
 
 ```text
-~/.skills-panel/skills/
+~/.skills-manager/skills/
   <skill-name>/
     SKILL.md
     scripts/
@@ -259,7 +259,7 @@ Skill 模板以 `SKILL.md` 作为路由入口，详细审查策略、报告格�
 
 `.baoyu-skills/baoyu-xhs-images/EXTEND.md` 是外部 `baoyu-xhs-images` skill 的项目配置，不是本仓库可调用 skill，不纳入 skill 路由。
 
-私有 worktree 资料保护由 `orca-worktree-private-data` skill 维护，事实源位于 `~/.skills-panel/skills/orca-worktree-private-data/`；全局技能目录仅保存软链接。它提供外部持久目录接入、归档校验脚本及 Orca hook 配置说明。删除前保护规则见 `rules/git-safety.md`。安装 skill 不会自动为已有业务仓库配置 hook；首次接入须在目标仓库验证。
+私有 worktree 资料保护由 `orca-worktree-private-data` skill 维护，事实源位于 `~/.skills-manager/skills/orca-worktree-private-data/`；全局技能目录仅保存软链接。它提供外部持久目录接入、归档校验脚本及 Orca hook 配置说明。删除前保护规则见 `rules/git-safety.md`。安装 skill 不会自动为已有业务仓库配置 hook；首次接入须在目标仓库验证。
 
 ## 设计原则
 

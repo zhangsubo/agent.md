@@ -23,4 +23,4 @@ description: 仅当用户明确要求参考或定制 skill 模板时使用；复
 
 按风险选择最小必要验证。完成定义：交付物可运行或可打开，输出已检查，可修复报错已修复并复测通过；外部阻塞须明确说明，不能声称验证通过。
 
-需要脚本、模板、参考资料时，分别添加 scripts/、templates/、references/，并在入口标明读取条件。长期维护位置为 `~/.skills-panel/skills/`，通过 skillsPanel 同步到目标 Agent CLI。
+需要脚本、模板、参考资料时，分别添加 scripts/、templates/、references/，并在入口标明读取条件。长期维护位置为 `~/.skills-manager/skills/`，通过 `skills-manager` 同步到目标 Agent CLI。

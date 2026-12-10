@@ -129,4 +129,4 @@ fi
 notice ""
 notice "安装流程结束。"
 notice "Agent rules: $ROOT"
-notice "Skills 仍由 skillsPanel 管理：$HOME/.skills-panel/skills"
+notice "Skills 由 skills-manager 统一管理：$HOME/.skills-manager/skills"

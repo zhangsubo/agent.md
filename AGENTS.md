@@ -43,7 +43,7 @@
 
 ## Repository Notes
 
-- 本仓库维护 Agent rules 和模板；skills 的长期中心仓库仍是 `~/.skills-panel/skills/`。
+- 本仓库维护 Agent rules 和模板；skills 的长期中心仓库是 `~/.skills-manager/skills/`（由 `skills-manager` 统一纳管）。
 - 安装或同步时，主入口和模块必须保留在 `~/.agent-rules/` 下；各 Agent 的入口可以是软链接，无需在 Agent 配置目录复制 `rules/`。
 
 <!-- >>> DeskSide Security Gateway >>> -->

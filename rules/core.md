@@ -22,8 +22,8 @@
 
 ## Skills
 
-- Skill 由 skillsPanel 统一管理，中央仓库为 `~/.skills-panel/skills/`。
+- Skill 由 `skills-manager` 统一管理，中央仓库为 `~/.skills-manager/skills/`。
 - 复杂、低频、可复用的流程沉淀为 skill，格式优先使用 `SKILL.md`。
 - `AGENTS.md` 只放常驻规则；`SKILL.md` 放触发条件、输入输出、执行步骤、验证方式。
-- 新增、安装、导入、导出和同步 skill 时优先通过 skillsPanel 完成。
+- 新增、安装、导入、导出和同步 skill 时优先通过 `skills-manager` 完成。
 - 不手工在多个 Agent CLI 的 skill 目录复制同一份 skill。

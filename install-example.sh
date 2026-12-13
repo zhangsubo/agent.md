@@ -65,10 +65,21 @@ install_claude() {
   notice "已配置 ${name}：${target}"
 }
 
+sync_dir() {
+  rel="$1"
+  if [ -d "$rel" ]; then
+    mkdir -p "$ROOT/$rel"
+    if [ "$(pwd)/$rel" != "$ROOT/$rel" ]; then
+      rsync -a --delete --exclude='.DS_Store' --exclude='__pycache__' "$rel/" "$ROOT/$rel/"
+      notice "已同步 ${rel}/：$ROOT/${rel}/"
+    fi
+  fi
+}
+
 notice "多 Agent 规则安装脚本"
 notice ""
 notice "提示：本安装脚本仅支持 macOS 下各 Agent 的默认配置路径。"
-notice "如果你使用 Windows，或自定义过 AGENTS.md / CLAUDE.md 的存储位置，请不要使用本脚本自动安装，请按 README 手动配置。"
+notice "如果你使用 Windows，或自定义过 AGENTS.md / CLAUDE.md 的存储位置，请按 README 手动配置。"
 notice ""
 
 if [ "$(uname -s)" != "Darwin" ]; then
@@ -91,12 +102,13 @@ else
   notice "主规则已位于目标路径：$target_agents"
 fi
 
-mkdir -p "$ROOT/rules"
-if [ "$(pwd)/rules" != "$ROOT/rules" ]; then
-  rsync -a --delete --exclude='.DS_Store' "rules/" "$ROOT/rules/"
-  notice "已同步模块规则：$ROOT/rules/"
-else
-  notice "模块规则已位于目标路径：$ROOT/rules/"
+sync_dir "rules"
+sync_dir "bin"
+sync_dir "src"
+sync_dir "schemas"
+sync_dir "templates"
+if [ -f "$ROOT/bin/agent-rules" ]; then
+  chmod +x "$ROOT/bin/agent-rules"
 fi
 
 notice ""
@@ -127,6 +139,6 @@ if ask_yes_no "是否配置 Antigravity 桌面版与 CLI？" "n"; then
 fi
 
 notice ""
-notice "安装流程结束。"
+notice "安装流程结束。可运行 $ROOT/bin/agent-rules doctor 验证全部入口。"
 notice "Agent rules: $ROOT"
 notice "Skills 由 skills-manager 统一管理：$HOME/.skills-manager/skills"

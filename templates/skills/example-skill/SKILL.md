@@ -5,22 +5,13 @@ description: 仅当用户明确要求参考或定制 skill 模板时使用；复
 
 # Example Skill
 
-这是模板，不作为通用任务的兜底路由。实例化时替换 name、description 和下列占位项。
+本文件为模板，实例化时替换 `name`、`description` 与占位项；frontmatter 由 `~/.agent-rules/bin/agent-rules lint` 按 `schemas/skill-frontmatter.schema.json` 校验。
 
-## Inputs
+## Inputs & Outputs
 
-- 用户目标：
-- 目标项目或文件：
-- 约束条件：
-- 期望输出：
+- Inputs：目标、作用范围、约束条件。
+- Outputs：可执行/可打开交付物、验证结果与残余风险。
 
-## Outputs
+## Completion
 
-- 完成后的代码、文档、配置或其他交付物。
-- 验证结果及必要的剩余风险说明。
-
-## Verification And Completion
-
-按风险选择最小必要验证。完成定义：交付物可运行或可打开，输出已检查，可修复报错已修复并复测通过；外部阻塞须明确说明，不能声称验证通过。
-
-需要脚本、模板、参考资料时，分别添加 scripts/、templates/、references/，并在入口标明读取条件。长期维护位置为 `~/.skills-manager/skills/`，通过 `skills-manager` 同步到目标 Agent CLI。
+- 按风险运行最小必要验证；外部阻塞须如实说明。长期维护目录为 `~/.skills-manager/skills/`，通过 `skills-manager` 同步。

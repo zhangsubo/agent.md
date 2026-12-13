@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Baoyu XHS Images Extend Config",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "watermark",
+    "preferred_style",
+    "preferred_layout",
+    "language",
+    "preferred_image_backend",
+    "generation_batch_size",
+    "custom_styles"
+  ],
+  "properties": {
+    "version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "watermark": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["enabled", "content", "position", "opacity"],
+      "properties": {
+        "enabled": { "type": "boolean" },
+        "content": { "type": "string" },
+        "position": {
+          "type": "string",
+          "enum": ["bottom-right", "bottom-left", "top-right", "top-left", "center"]
+        },
+        "opacity": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0
+        }
+      }
+    },
+    "preferred_style": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "description"],
+      "properties": {
+        "name": { "type": ["string", "null"] },
+        "description": { "type": "string" }
+      }
+    },
+    "preferred_layout": { "type": ["string", "null"] },
+    "language": {
+      "type": "string",
+      "minLength": 2
+    },
+    "preferred_image_backend": {
+      "type": "string",
+      "minLength": 1
+    },
+    "generation_batch_size": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 20
+    },
+    "custom_styles": {
+      "type": "array",
+      "items": { "type": "object" }
+    }
+  }
+}

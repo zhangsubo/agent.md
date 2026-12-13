@@ -1,0 +1,224 @@
+{
+  "repo_root": "/Users/zhangsubo/.agent-rules",
+  "markdown_files": [
+    {
+      "path": ".baoyu-skills/baoyu-xhs-images/EXTEND.md",
+      "bytes": 258,
+      "lines": 16,
+      "chars": 258,
+      "tokens": 71
+    },
+    {
+      "path": "AGENTS.md",
+      "bytes": 4875,
+      "lines": 57,
+      "chars": 2625,
+      "tokens": 1337
+    },
+    {
+      "path": "CLAUDE.md",
+      "bytes": 1543,
+      "lines": 15,
+      "chars": 875,
+      "tokens": 452
+    },
+    {
+      "path": "README.md",
+      "bytes": 12139,
+      "lines": 301,
+      "chars": 7249,
+      "tokens": 3340
+    },
+    {
+      "path": "Reference_myself/99. [auto]项目自述-yyyymmdd-v1.0.md",
+      "bytes": 11533,
+      "lines": 477,
+      "chars": 6367,
+      "tokens": 3644
+    },
+    {
+      "path": "rules/adapters/antigravity.md",
+      "bytes": 2137,
+      "lines": 17,
+      "chars": 1085,
+      "tokens": 612
+    },
+    {
+      "path": "rules/code-intelligence.md",
+      "bytes": 1533,
+      "lines": 30,
+      "chars": 789,
+      "tokens": 363
+    },
+    {
+      "path": "rules/core.md",
+      "bytes": 1612,
+      "lines": 29,
+      "chars": 806,
+      "tokens": 417
+    },
+    {
+      "path": "rules/git-safety.md",
+      "bytes": 1703,
+      "lines": 25,
+      "chars": 775,
+      "tokens": 425
+    },
+    {
+      "path": "rules/project-docs.md",
+      "bytes": 1236,
+      "lines": 20,
+      "chars": 666,
+      "tokens": 324
+    },
+    {
+      "path": "rules/project-init.md",
+      "bytes": 5842,
+      "lines": 99,
+      "chars": 2708,
+      "tokens": 1419
+    },
+    {
+      "path": "rules/project-types/content-creator.md",
+      "bytes": 1592,
+      "lines": 26,
+      "chars": 628,
+      "tokens": 405
+    },
+    {
+      "path": "rules/project-types/product-manager.md",
+      "bytes": 1775,
+      "lines": 30,
+      "chars": 745,
+      "tokens": 452
+    },
+    {
+      "path": "rules/project-types/programming.md",
+      "bytes": 1374,
+      "lines": 27,
+      "chars": 662,
+      "tokens": 353
+    },
+    {
+      "path": "templates/adapters/CLAUDE.md",
+      "bytes": 264,
+      "lines": 7,
+      "chars": 164,
+      "tokens": 71
+    },
+    {
+      "path": "templates/project/AGENTS.md",
+      "bytes": 4285,
+      "lines": 86,
+      "chars": 2315,
+      "tokens": 1118
+    },
+    {
+      "path": "templates/project/CLAUDE.md",
+      "bytes": 408,
+      "lines": 7,
+      "chars": 230,
+      "tokens": 106
+    },
+    {
+      "path": "templates/project/product-design/AGENTS.md",
+      "bytes": 3147,
+      "lines": 77,
+      "chars": 1635,
+      "tokens": 855
+    },
+    {
+      "path": "templates/skills/agent-rules-drift-check/SKILL.md",
+      "bytes": 1503,
+      "lines": 26,
+      "chars": 791,
+      "tokens": 374
+    },
+    {
+      "path": "templates/skills/agent-rules-drift-check/references/report-format.md",
+      "bytes": 1758,
+      "lines": 51,
+      "chars": 994,
+      "tokens": 463
+    },
+    {
+      "path": "templates/skills/agent-rules-drift-check/references/review-policy.md",
+      "bytes": 1708,
+      "lines": 24,
+      "chars": 752,
+      "tokens": 416
+    },
+    {
+      "path": "templates/skills/agent-rules-drift-check/references/review-prompt.md",
+      "bytes": 1643,
+      "lines": 33,
+      "chars": 785,
+      "tokens": 409
+    },
+    {
+      "path": "templates/skills/agent-rules-drift-check/references/trigger-matrix.md",
+      "bytes": 678,
+      "lines": 14,
+      "chars": 296,
+      "tokens": 172
+    },
+    {
+      "path": "templates/skills/agent-rules-drift-check/scripts/README.md",
+      "bytes": 829,
+      "lines": 15,
+      "chars": 421,
+      "tokens": 193
+    },
+    {
+      "path": "templates/skills/example-skill/SKILL.md",
+      "bytes": 974,
+      "lines": 26,
+      "chars": 496,
+      "tokens": 240
+    }
+  ],
+  "totals": {
+    "file_count": 25,
+    "bytes": 66349,
+    "lines": 1535,
+    "tokens": 18031
+  },
+  "transitive_adapters": [
+    {
+      "entry_path": "AGENTS.md",
+      "included_paths": [],
+      "raw_tokens": 1337,
+      "expanded_tokens": 1337,
+      "duplicated_sentinels": [],
+      "duplicated_headings": []
+    },
+    {
+      "entry_path": "CLAUDE.md",
+      "included_paths": [
+        "AGENTS.md"
+      ],
+      "raw_tokens": 452,
+      "expanded_tokens": 1778,
+      "duplicated_sentinels": [
+        "DeskSide Security Gateway"
+      ],
+      "duplicated_headings": [
+        "DeskSide 安全网关协作规范"
+      ]
+    },
+    {
+      "entry_path": "rules/adapters/antigravity.md",
+      "included_paths": [
+        "AGENTS.md"
+      ],
+      "raw_tokens": 612,
+      "expanded_tokens": 1935,
+      "duplicated_sentinels": [
+        "DeskSide Security Gateway"
+      ],
+      "duplicated_headings": [
+        "DeskSide 安全网关协作规范"
+      ]
+    }
+  ]
+}

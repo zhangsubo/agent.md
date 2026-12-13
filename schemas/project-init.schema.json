@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Project Initialization Facts Schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "project_name",
+    "project_type",
+    "rule_module",
+    "orca_managed",
+    "stack",
+    "commands",
+    "existing_docs",
+    "protected_areas",
+    "files_to_create"
+  ],
+  "properties": {
+    "project_name": { "type": "string", "minLength": 1 },
+    "project_type": {
+      "type": "string",
+      "enum": ["软件开发", "产品设计", "自媒体工作"]
+    },
+    "rule_module": { "type": "string", "minLength": 1 },
+    "orca_managed": { "type": "boolean" },
+    "stack": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "commands": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["install", "test", "lint", "build", "dev"],
+      "properties": {
+        "install": { "type": ["string", "null"] },
+        "test": { "type": ["string", "null"] },
+        "lint": { "type": ["string", "null"] },
+        "build": { "type": ["string", "null"] },
+        "dev": { "type": ["string", "null"] }
+      }
+    },
+    "existing_docs": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "protected_areas": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "files_to_create": {
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  }
+}

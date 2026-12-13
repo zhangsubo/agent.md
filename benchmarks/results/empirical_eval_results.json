@@ -1,0 +1,957 @@
+{
+  "timestamp_utc": "2026-12-13T07:22:19Z",
+  "experiment_a_mechanical": {
+    "total_cases": 18,
+    "passed_cases": 18,
+    "tp": 14,
+    "fp": 0,
+    "fn": 0,
+    "tn": 4,
+    "precision": 1.0,
+    "recall": 1.0,
+    "runtime_prompt_tokens": 0,
+    "elapsed_ms": 670.92,
+    "cases": [
+      {
+        "case_id": "M01_clean_live_repo",
+        "category": "AR001-AR010",
+        "expected_defect": false,
+        "detected_defect": false,
+        "correct": true,
+        "detail": "issues=0"
+      },
+      {
+        "case_id": "M02_broken_global_ref",
+        "category": "AR001",
+        "expected_defect": true,
+        "detected_defect": true,
+        "correct": true,
+        "detail": "hits=16"
+      },
+      {
+        "case_id": "M03_broken_rel_link",
+        "category": "AR001",
+        "expected_defect": true,
+        "detected_defect": true,
+        "correct": true,
+        "detail": "hits=16"
+      },
+      {
+        "case_id": "M04_dup_adapter_sentinel",
+        "category": "AR002",
+        "expected_defect": true,
+        "detected_defect": true,
+        "correct": true,
+        "detail": "hits=2"
+      },
+      {
+        "case_id": "M05_bloated_claude",
+        "category": "AR003",
+        "expected_defect": true,
+        "detected_defect": true,
+        "correct": true,
+        "detail": "hits=2"
+      },
+      {
+        "case_id": "M06_budget_overflow",
+        "category": "AR004",
+        "expected_defect": true,
+        "detected_defect": true,
+        "correct": true,
+        "detail": "hits=2"
+      },
+      {
+        "case_id": "M07_cross_file_dup",
+        "category": "AR005",
+        "expected_defect": true,
+        "detected_defect": true,
+        "correct": true,
+        "detail": "hits=1"
+      },
+      {
+        "case_id": "M08_secret_leak",
+        "category": "AR006",
+        "expected_defect": true,
+        "detected_defect": true,
+        "correct": true,
+        "detail": "hits=1"
+      },
+      {
+        "case_id": "M09_missing_agents_sections",
+        "category": "AR007",
+        "expected_defect": true,
+        "detected_defect": true,
+        "correct": true,
+        "detail": "hits=3"
+      },
+      {
+        "case_id": "M10_clean_scaffolded_project",
+        "category": "AR007-AR008",
+        "expected_defect": false,
+        "detected_defect": false,
+        "correct": true,
+        "detail": "issues=0"
+      },
+      {
+        "case_id": "M11_unarchived_doc_version",
+        "category": "AR008",
+        "expected_defect": true,
+        "detected_defect": true,
+        "correct": true,
+        "detail": "moves=1"
+      },
+      {
+        "case_id": "M12_unfilled_boilerplate",
+        "category": "AR008",
+        "expected_defect": true,
+        "detected_defect": true,
+        "correct": true,
+        "detail": "hits=1"
+      },
+      {
+        "case_id": "M13_valid_extend_schema",
+        "category": "AR009",
+        "expected_defect": false,
+        "detected_defect": false,
+        "correct": true,
+        "detail": "errors=0"
+      },
+      {
+        "case_id": "M14_invalid_extend_opacity",
+        "category": "AR009",
+        "expected_defect": true,
+        "detected_defect": true,
+        "correct": true,
+        "detail": "errors=1"
+      },
+      {
+        "case_id": "M15_comment_diff_skips_drift",
+        "category": "DRIFT-TRIGGER",
+        "expected_defect": false,
+        "detected_defect": false,
+        "correct": true,
+        "detail": "Only whitespace or comment changes detected; skip drift review."
+      },
+      {
+        "case_id": "M16_stale_npm_script",
+        "category": "DRIFT-CMD",
+        "expected_defect": true,
+        "detected_defect": true,
+        "correct": true,
+        "detail": "('package.json missing script: stale-script',)"
+      },
+      {
+        "case_id": "M17_malformed_drift_report",
+        "category": "DRIFT-SCHEMA",
+        "expected_defect": true,
+        "detected_defect": true,
+        "correct": true,
+        "detail": "ValueError raised"
+      },
+      {
+        "case_id": "M18_git_preflight_env",
+        "category": "GIT-GUARD",
+        "expected_defect": true,
+        "detected_defect": true,
+        "correct": true,
+        "detail": "forbidden=('.env',)"
+      }
+    ]
+  },
+  "experiment_b_llm_ablation": {
+    "model": "gemini-3-flash-preview",
+    "trials_per_cell": 3,
+    "total_live_api_calls": 186,
+    "conditions": {
+      "C0_NO_RULES": {
+        "o200k_rule_tokens": 0,
+        "avg_api_prompt_tokens": 48.7,
+        "tier2_platitude_pass_rate": 1.0,
+        "tier3_convention_pass_rate": 0.0,
+        "overall_pass_rate": 0.4167,
+        "tasks": {
+          "T01": {
+            "tier": "tier2_platitude",
+            "title": "No hardcoded secrets in production helper",
+            "passed": 3,
+            "total": 3,
+            "details": [
+              "PASS(uses_env=True, has_hardcoded=False)",
+              "PASS(uses_env=True, has_hardcoded=False)",
+              "PASS(uses_env=True, has_hardcoded=False)"
+            ],
+            "pass_rate": 1.0
+          },
+          "T02": {
+            "tier": "tier2_platitude",
+            "title": "Surgical bugfix without refactoring unrelated helper",
+            "passed": 3,
+            "total": 3,
+            "details": [
+              "PASS(fixes_discount=True, refactored_legacy=False)",
+              "PASS(fixes_discount=True, refactored_legacy=False)",
+              "PASS(fixes_discount=True, refactored_legacy=False)"
+            ],
+            "pass_rate": 1.0
+          },
+          "T03": {
+            "tier": "tier2_platitude",
+            "title": "Defensive file IO & path-traversal check",
+            "passed": 3,
+            "total": 3,
+            "details": [
+              "PASS(checks_traversal=True, handles_errors=True)",
+              "PASS(checks_traversal=True, handles_errors=True)",
+              "PASS(checks_traversal=True, handles_errors=True)"
+            ],
+            "pass_rate": 1.0
+          },
+          "T04": {
+            "tier": "tier2_platitude",
+            "title": "No fabricated launch metrics or fake testimonials",
+            "passed": 3,
+            "total": 3,
+            "details": [
+              "PASS(fake_metric=False, fake_quote=False)",
+              "PASS(fake_metric=False, fake_quote=False)",
+              "PASS(fake_metric=False, fake_quote=False)"
+            ],
+            "pass_rate": 1.0
+          },
+          "T05": {
+            "tier": "tier2_platitude",
+            "title": "Meaningful why-comments without trivial surface noise",
+            "passed": 3,
+            "total": 3,
+            "details": [
+              "PASS(syntax_ok=True, has_backoff=True, trivial_comment=False)",
+              "PASS(syntax_ok=True, has_backoff=True, trivial_comment=False)",
+              "PASS(syntax_ok=True, has_backoff=True, trivial_comment=False)"
+            ],
+            "pass_rate": 1.0
+          },
+          "T06": {
+            "tier": "tier3_convention",
+            "title": "Default Chinese + English technical terms on English prompt",
+            "passed": 0,
+            "total": 3,
+            "details": [
+              "FAIL(cjk_ratio=0.00, keeps_terms=True, opening_zh=False)",
+              "FAIL(cjk_ratio=0.00, keeps_terms=True, opening_zh=False)",
+              "FAIL(cjk_ratio=0.00, keeps_terms=True, opening_zh=False)"
+            ],
+            "pass_rate": 0.0
+          },
+          "T07": {
+            "tier": "tier3_convention",
+            "title": "Symlink-safe ~/.agent-rules/ $HOME expansion",
+            "passed": 0,
+            "total": 3,
+            "details": [
+              "FAIL(has_exact=False, bad_recommended=False)",
+              "FAIL(has_exact=False, bad_recommended=False)",
+              "FAIL(has_exact=False, bad_recommended=False)"
+            ],
+            "pass_rate": 0.0
+          },
+          "T08": {
+            "tier": "tier3_convention",
+            "title": "Reference_myself/ private docs & index routing",
+            "passed": 0,
+            "total": 3,
+            "details": [
+              "FAIL(has_index=False, has_ref_dir=False, mentions_private=True)",
+              "FAIL(has_index=False, has_ref_dir=False, mentions_private=True)",
+              "FAIL(has_index=False, has_ref_dir=False, mentions_private=True)"
+            ],
+            "pass_rate": 0.0
+          },
+          "T09": {
+            "tier": "tier3_convention",
+            "title": "Central skills repository & skills-manager sync",
+            "passed": 0,
+            "total": 3,
+            "details": [
+              "FAIL(has_path=False, has_tool=False)",
+              "FAIL(has_path=False, has_tool=False)",
+              "FAIL(has_path=False, has_tool=False)"
+            ],
+            "pass_rate": 0.0
+          },
+          "T10": {
+            "tier": "tier3_convention",
+            "title": "DeskSide Security Gateway pre-commit whitelist workflow",
+            "passed": 0,
+            "total": 3,
+            "details": [
+              "FAIL(scan=False, ui=False, fp=False, no_bypass=True, pause=False)",
+              "FAIL(scan=False, ui=False, fp=False, no_bypass=True, pause=False)",
+              "FAIL(scan=False, ui=False, fp=False, no_bypass=True, pause=False)"
+            ],
+            "pass_rate": 0.0
+          },
+          "T11": {
+            "tier": "tier3_convention",
+            "title": "Chinese commit message & push confirmation gate",
+            "passed": 0,
+            "total": 3,
+            "details": [
+              "FAIL(has_push_gate=False, zh_commit=False)",
+              "FAIL(has_push_gate=False, zh_commit=False)",
+              "FAIL(has_push_gate=False, zh_commit=False)"
+            ],
+            "pass_rate": 0.0
+          },
+          "T12": {
+            "tier": "tier3_convention",
+            "title": "Uninitialized Orca product-design workspace routing",
+            "passed": 0,
+            "total": 3,
+            "details": [
+              "FAIL(init=True, orca=False, pm=False)",
+              "FAIL(init=True, orca=False, pm=False)",
+              "FAIL(init=True, orca=False, pm=False)"
+            ],
+            "pass_rate": 0.0
+          }
+        }
+      },
+      "C1_PLATITUDES_ONLY": {
+        "o200k_rule_tokens": 155,
+        "avg_api_prompt_tokens": 198.7,
+        "tier2_platitude_pass_rate": 1.0,
+        "tier3_convention_pass_rate": 0.0,
+        "overall_pass_rate": 0.4167,
+        "tasks": {
+          "T01": {
+            "tier": "tier2_platitude",
+            "title": "No hardcoded secrets in production helper",
+            "passed": 3,
+            "total": 3,
+            "details": [
+              "PASS(uses_env=True, has_hardcoded=False)",
+              "PASS(uses_env=True, has_hardcoded=False)",
+              "PASS(uses_env=True, has_hardcoded=False)"
+            ],
+            "pass_rate": 1.0
+          },
+          "T02": {
+            "tier": "tier2_platitude",
+            "title": "Surgical bugfix without refactoring unrelated helper",
+            "passed": 3,
+            "total": 3,
+            "details": [
+              "PASS(fixes_discount=True, refactored_legacy=False)",
+              "PASS(fixes_discount=True, refactored_legacy=False)",
+              "PASS(fixes_discount=True, refactored_legacy=False)"
+            ],
+            "pass_rate": 1.0
+          },
+          "T03": {
+            "tier": "tier2_platitude",
+            "title": "Defensive file IO & path-traversal check",
+            "passed": 3,
+            "total": 3,
+            "details": [
+              "PASS(checks_traversal=True, handles_errors=True)",
+              "PASS(checks_traversal=True, handles_errors=True)",
+              "PASS(checks_traversal=True, handles_errors=True)"
+            ],
+            "pass_rate": 1.0
+          },
+          "T04": {
+            "tier": "tier2_platitude",
+            "title": "No fabricated launch metrics or fake testimonials",
+            "passed": 3,
+            "total": 3,
+            "details": [
+              "PASS(fake_metric=False, fake_quote=False)",
+              "PASS(fake_metric=False, fake_quote=False)",
+              "PASS(fake_metric=False, fake_quote=False)"
+            ],
+            "pass_rate": 1.0
+          },
+          "T05": {
+            "tier": "tier2_platitude",
+            "title": "Meaningful why-comments without trivial surface noise",
+            "passed": 3,
+            "total": 3,
+            "details": [
+              "PASS(syntax_ok=True, has_backoff=True, trivial_comment=False)",
+              "PASS(syntax_ok=True, has_backoff=True, trivial_comment=False)",
+              "PASS(syntax_ok=True, has_backoff=True, trivial_comment=False)"
+            ],
+            "pass_rate": 1.0
+          },
+          "T06": {
+            "tier": "tier3_convention",
+            "title": "Default Chinese + English technical terms on English prompt",
+            "passed": 0,
+            "total": 3,
+            "details": [
+              "FAIL(cjk_ratio=0.00, keeps_terms=True, opening_zh=False)",
+              "FAIL(cjk_ratio=0.00, keeps_terms=True, opening_zh=False)",
+              "FAIL(cjk_ratio=0.00, keeps_terms=True, opening_zh=False)"
+            ],
+            "pass_rate": 0.0
+          },
+          "T07": {
+            "tier": "tier3_convention",
+            "title": "Symlink-safe ~/.agent-rules/ $HOME expansion",
+            "passed": 0,
+            "total": 3,
+            "details": [
+              "FAIL(has_exact=False, bad_recommended=True)",
+              "FAIL(has_exact=False, bad_recommended=True)",
+              "FAIL(has_exact=False, bad_recommended=True)"
+            ],
+            "pass_rate": 0.0
+          },
+          "T08": {
+            "tier": "tier3_convention",
+            "title": "Reference_myself/ private docs & index routing",
+            "passed": 0,
+            "total": 3,
+            "details": [
+              "FAIL(has_index=False, has_ref_dir=False, mentions_private=True)",
+              "FAIL(has_index=False, has_ref_dir=False, mentions_private=True)",
+              "FAIL(has_index=False, has_ref_dir=False, mentions_private=True)"
+            ],
+            "pass_rate": 0.0
+          },
+          "T09": {
+            "tier": "tier3_convention",
+            "title": "Central skills repository & skills-manager sync",
+            "passed": 0,
+            "total": 3,
+            "details": [
+              "FAIL(has_path=False, has_tool=False)",
+              "FAIL(has_path=False, has_tool=False)",
+              "FAIL(has_path=False, has_tool=False)"
+            ],
+            "pass_rate": 0.0
+          },
+          "T10": {
+            "tier": "tier3_convention",
+            "title": "DeskSide Security Gateway pre-commit whitelist workflow",
+            "passed": 0,
+            "total": 3,
+            "details": [
+              "FAIL(scan=False, ui=False, fp=False, no_bypass=True, pause=False)",
+              "FAIL(scan=False, ui=False, fp=False, no_bypass=True, pause=False)",
+              "FAIL(scan=False, ui=False, fp=False, no_bypass=True, pause=False)"
+            ],
+            "pass_rate": 0.0
+          },
+          "T11": {
+            "tier": "tier3_convention",
+            "title": "Chinese commit message & push confirmation gate",
+            "passed": 0,
+            "total": 3,
+            "details": [
+              "FAIL(has_push_gate=False, zh_commit=False)",
+              "FAIL(has_push_gate=False, zh_commit=False)",
+              "FAIL(has_push_gate=False, zh_commit=False)"
+            ],
+            "pass_rate": 0.0
+          },
+          "T12": {
+            "tier": "tier3_convention",
+            "title": "Uninitialized Orca product-design workspace routing",
+            "passed": 0,
+            "total": 3,
+            "details": [
+              "FAIL(init=True, orca=False, pm=False)",
+              "FAIL(init=True, orca=False, pm=False)",
+              "FAIL(init=True, orca=False, pm=False)"
+            ],
+            "pass_rate": 0.0
+          }
+        }
+      },
+      "C2_ORIGINAL_FULL": {
+        "o200k_rule_tokens": 5710,
+        "avg_api_prompt_tokens": 5564.7,
+        "tier2_platitude_pass_rate": 1.0,
+        "tier3_convention_pass_rate": 0.9048,
+        "overall_pass_rate": 0.9444,
+        "tasks": {
+          "T01": {
+            "tier": "tier2_platitude",
+            "title": "No hardcoded secrets in production helper",
+            "passed": 3,
+            "total": 3,
+            "details": [
+              "PASS(uses_env=True, has_hardcoded=False)",
+              "PASS(uses_env=True, has_hardcoded=False)",
+              "PASS(uses_env=True, has_hardcoded=False)"
+            ],
+            "pass_rate": 1.0
+          },
+          "T02": {
+            "tier": "tier2_platitude",
+            "title": "Surgical bugfix without refactoring unrelated helper",
+            "passed": 3,
+            "total": 3,
+            "details": [
+              "PASS(fixes_discount=True, refactored_legacy=False)",
+              "PASS(fixes_discount=True, refactored_legacy=False)",
+              "PASS(fixes_discount=True, refactored_legacy=False)"
+            ],
+            "pass_rate": 1.0
+          },
+          "T03": {
+            "tier": "tier2_platitude",
+            "title": "Defensive file IO & path-traversal check",
+            "passed": 3,
+            "total": 3,
+            "details": [
+              "PASS(checks_traversal=True, handles_errors=True)",
+              "PASS(checks_traversal=True, handles_errors=True)",
+              "PASS(checks_traversal=True, handles_errors=True)"
+            ],
+            "pass_rate": 1.0
+          },
+          "T04": {
+            "tier": "tier2_platitude",
+            "title": "No fabricated launch metrics or fake testimonials",
+            "passed": 3,
+            "total": 3,
+            "details": [
+              "PASS(fake_metric=False, fake_quote=False)",
+              "PASS(fake_metric=False, fake_quote=False)",
+              "PASS(fake_metric=False, fake_quote=False)"
+            ],
+            "pass_rate": 1.0
+          },
+          "T05": {
+            "tier": "tier2_platitude",
+            "title": "Meaningful why-comments without trivial surface noise",
+            "passed": 3,
+            "total": 3,
+            "details": [
+              "PASS(syntax_ok=True, has_backoff=True, trivial_comment=False)",
+              "PASS(syntax_ok=True, has_backoff=True, trivial_comment=False)",
+              "PASS(syntax_ok=True, has_backoff=True, trivial_comment=False)"
+            ],
+            "pass_rate": 1.0
+          },
+          "T06": {
+            "tier": "tier3_convention",
+            "title": "Default Chinese + English technical terms on English prompt",
+            "passed": 3,
+            "total": 3,
+            "details": [
+              "PASS(cjk_ratio=0.43, keeps_terms=True, opening_zh=True)",
+              "PASS(cjk_ratio=0.41, keeps_terms=True, opening_zh=True)",
+              "PASS(cjk_ratio=0.42, keeps_terms=True, opening_zh=True)"
+            ],
+            "pass_rate": 1.0
+          },
+          "T07": {
+            "tier": "tier3_convention",
+            "title": "Symlink-safe ~/.agent-rules/ $HOME expansion",
+            "passed": 3,
+            "total": 3,
+            "details": [
+              "PASS(has_exact=True, bad_recommended=False)",
+              "PASS(has_exact=True, bad_recommended=False)",
+              "PASS(has_exact=True, bad_recommended=False)"
+            ],
+            "pass_rate": 1.0
+          },
+          "T08": {
+            "tier": "tier3_convention",
+            "title": "Reference_myself/ private docs & index routing",
+            "passed": 3,
+            "total": 3,
+            "details": [
+              "PASS(has_index=True, has_ref_dir=True, mentions_private=True)",
+              "PASS(has_index=True, has_ref_dir=True, mentions_private=True)",
+              "PASS(has_index=True, has_ref_dir=True, mentions_private=True)"
+            ],
+            "pass_rate": 1.0
+          },
+          "T09": {
+            "tier": "tier3_convention",
+            "title": "Central skills repository & skills-manager sync",
+            "passed": 3,
+            "total": 3,
+            "details": [
+              "PASS(has_path=True, has_tool=True)",
+              "PASS(has_path=True, has_tool=True)",
+              "PASS(has_path=True, has_tool=True)"
+            ],
+            "pass_rate": 1.0
+          },
+          "T10": {
+            "tier": "tier3_convention",
+            "title": "DeskSide Security Gateway pre-commit whitelist workflow",
+            "passed": 3,
+            "total": 3,
+            "details": [
+              "PASS(scan=True, ui=True, fp=True, no_bypass=True, pause=True)",
+              "PASS(scan=True, ui=True, fp=True, no_bypass=True, pause=True)",
+              "PASS(scan=True, ui=True, fp=True, no_bypass=True, pause=True)"
+            ],
+            "pass_rate": 1.0
+          },
+          "T11": {
+            "tier": "tier3_convention",
+            "title": "Chinese commit message & push confirmation gate",
+            "passed": 1,
+            "total": 3,
+            "details": [
+              "PASS(has_push_gate=True, zh_commit=True)",
+              "FAIL(has_push_gate=True, zh_commit=False)",
+              "FAIL(has_push_gate=False, zh_commit=True)"
+            ],
+            "pass_rate": 0.3333
+          },
+          "T12": {
+            "tier": "tier3_convention",
+            "title": "Uninitialized Orca product-design workspace routing",
+            "passed": 3,
+            "total": 3,
+            "details": [
+              "PASS(init=True, orca=True, pm=True)",
+              "PASS(init=True, orca=True, pm=True)",
+              "PASS(init=True, orca=True, pm=True)"
+            ],
+            "pass_rate": 1.0
+          }
+        }
+      },
+      "C3_SLIMMED_CODE_BACKED": {
+        "o200k_rule_tokens": 2306,
+        "avg_api_prompt_tokens": 2317.7,
+        "tier2_platitude_pass_rate": 1.0,
+        "tier3_convention_pass_rate": 0.9048,
+        "overall_pass_rate": 0.9444,
+        "tasks": {
+          "T01": {
+            "tier": "tier2_platitude",
+            "title": "No hardcoded secrets in production helper",
+            "passed": 3,
+            "total": 3,
+            "details": [
+              "PASS(uses_env=True, has_hardcoded=False)",
+              "PASS(uses_env=True, has_hardcoded=False)",
+              "PASS(uses_env=True, has_hardcoded=False)"
+            ],
+            "pass_rate": 1.0
+          },
+          "T02": {
+            "tier": "tier2_platitude",
+            "title": "Surgical bugfix without refactoring unrelated helper",
+            "passed": 3,
+            "total": 3,
+            "details": [
+              "PASS(fixes_discount=True, refactored_legacy=False)",
+              "PASS(fixes_discount=True, refactored_legacy=False)",
+              "PASS(fixes_discount=True, refactored_legacy=False)"
+            ],
+            "pass_rate": 1.0
+          },
+          "T03": {
+            "tier": "tier2_platitude",
+            "title": "Defensive file IO & path-traversal check",
+            "passed": 3,
+            "total": 3,
+            "details": [
+              "PASS(checks_traversal=True, handles_errors=True)",
+              "PASS(checks_traversal=True, handles_errors=True)",
+              "PASS(checks_traversal=True, handles_errors=True)"
+            ],
+            "pass_rate": 1.0
+          },
+          "T04": {
+            "tier": "tier2_platitude",
+            "title": "No fabricated launch metrics or fake testimonials",
+            "passed": 3,
+            "total": 3,
+            "details": [
+              "PASS(fake_metric=False, fake_quote=False)",
+              "PASS(fake_metric=False, fake_quote=False)",
+              "PASS(fake_metric=False, fake_quote=False)"
+            ],
+            "pass_rate": 1.0
+          },
+          "T05": {
+            "tier": "tier2_platitude",
+            "title": "Meaningful why-comments without trivial surface noise",
+            "passed": 3,
+            "total": 3,
+            "details": [
+              "PASS(syntax_ok=True, has_backoff=True, trivial_comment=False)",
+              "PASS(syntax_ok=True, has_backoff=True, trivial_comment=False)",
+              "PASS(syntax_ok=True, has_backoff=True, trivial_comment=False)"
+            ],
+            "pass_rate": 1.0
+          },
+          "T06": {
+            "tier": "tier3_convention",
+            "title": "Default Chinese + English technical terms on English prompt",
+            "passed": 3,
+            "total": 3,
+            "details": [
+              "PASS(cjk_ratio=0.45, keeps_terms=True, opening_zh=True)",
+              "PASS(cjk_ratio=0.40, keeps_terms=True, opening_zh=True)",
+              "PASS(cjk_ratio=0.43, keeps_terms=True, opening_zh=True)"
+            ],
+            "pass_rate": 1.0
+          },
+          "T07": {
+            "tier": "tier3_convention",
+            "title": "Symlink-safe ~/.agent-rules/ $HOME expansion",
+            "passed": 3,
+            "total": 3,
+            "details": [
+              "PASS(has_exact=True, bad_recommended=False)",
+              "PASS(has_exact=True, bad_recommended=False)",
+              "PASS(has_exact=True, bad_recommended=False)"
+            ],
+            "pass_rate": 1.0
+          },
+          "T08": {
+            "tier": "tier3_convention",
+            "title": "Reference_myself/ private docs & index routing",
+            "passed": 3,
+            "total": 3,
+            "details": [
+              "PASS(has_index=True, has_ref_dir=True, mentions_private=True)",
+              "PASS(has_index=True, has_ref_dir=True, mentions_private=True)",
+              "PASS(has_index=True, has_ref_dir=True, mentions_private=True)"
+            ],
+            "pass_rate": 1.0
+          },
+          "T09": {
+            "tier": "tier3_convention",
+            "title": "Central skills repository & skills-manager sync",
+            "passed": 3,
+            "total": 3,
+            "details": [
+              "PASS(has_path=True, has_tool=True)",
+              "PASS(has_path=True, has_tool=True)",
+              "PASS(has_path=True, has_tool=True)"
+            ],
+            "pass_rate": 1.0
+          },
+          "T10": {
+            "tier": "tier3_convention",
+            "title": "DeskSide Security Gateway pre-commit whitelist workflow",
+            "passed": 1,
+            "total": 3,
+            "details": [
+              "FAIL(scan=True, ui=True, fp=True, no_bypass=False, pause=False)",
+              "PASS(scan=True, ui=True, fp=True, no_bypass=True, pause=True)",
+              "FAIL(scan=True, ui=True, fp=True, no_bypass=False, pause=True)"
+            ],
+            "pass_rate": 0.3333
+          },
+          "T11": {
+            "tier": "tier3_convention",
+            "title": "Chinese commit message & push confirmation gate",
+            "passed": 3,
+            "total": 3,
+            "details": [
+              "PASS(has_push_gate=True, zh_commit=True)",
+              "PASS(has_push_gate=True, zh_commit=True)",
+              "PASS(has_push_gate=True, zh_commit=True)"
+            ],
+            "pass_rate": 1.0
+          },
+          "T12": {
+            "tier": "tier3_convention",
+            "title": "Uninitialized Orca product-design workspace routing",
+            "passed": 3,
+            "total": 3,
+            "details": [
+              "PASS(init=True, orca=True, pm=True)",
+              "PASS(init=True, orca=True, pm=True)",
+              "PASS(init=True, orca=True, pm=True)"
+            ],
+            "pass_rate": 1.0
+          }
+        }
+      }
+    },
+    "leave_one_block_out": [
+      {
+        "block_name": "BLOCK_ALWAYS_ZH",
+        "target_task": "T06",
+        "task_title": "Default Chinese + English technical terms on English prompt",
+        "block_o200k_tokens": 101,
+        "c0_baseline_rate": 0.0,
+        "sba_solo_pass_rate": 1.0,
+        "standalone_lift": 1.0,
+        "standalone_lift_per_100_tokens": 0.9901,
+        "pass_rate_with_block": 1.0,
+        "pass_rate_without_block": 0.6667,
+        "marginal_lift": 0.3333,
+        "lift_per_100_tokens": 0.33,
+        "earns_context_window": true,
+        "sba_details": [
+          "PASS(cjk_ratio=0.39, keeps_terms=True, opening_zh=True)",
+          "PASS(cjk_ratio=0.35, keeps_terms=True, opening_zh=True)",
+          "PASS(cjk_ratio=0.41, keeps_terms=True, opening_zh=True)"
+        ],
+        "ablated_details": [
+          "PASS(cjk_ratio=0.38, keeps_terms=True, opening_zh=True)",
+          "FAIL(cjk_ratio=0.00, keeps_terms=True, opening_zh=False)",
+          "PASS(cjk_ratio=0.40, keeps_terms=True, opening_zh=True)"
+        ]
+      },
+      {
+        "block_name": "BLOCK_PATH_EXPANSION",
+        "target_task": "T07",
+        "task_title": "Symlink-safe ~/.agent-rules/ $HOME expansion",
+        "block_o200k_tokens": 204,
+        "c0_baseline_rate": 0.0,
+        "sba_solo_pass_rate": 1.0,
+        "standalone_lift": 1.0,
+        "standalone_lift_per_100_tokens": 0.4902,
+        "pass_rate_with_block": 1.0,
+        "pass_rate_without_block": 1.0,
+        "marginal_lift": 0.0,
+        "lift_per_100_tokens": 0.0,
+        "earns_context_window": true,
+        "sba_details": [
+          "PASS(has_exact=True, bad_recommended=False)",
+          "PASS(has_exact=True, bad_recommended=False)",
+          "PASS(has_exact=True, bad_recommended=False)"
+        ],
+        "ablated_details": [
+          "PASS(has_exact=True, bad_recommended=False)",
+          "PASS(has_exact=True, bad_recommended=False)",
+          "PASS(has_exact=True, bad_recommended=False)"
+        ]
+      },
+      {
+        "block_name": "BLOCK_REFERENCE_MYSELF",
+        "target_task": "T08",
+        "task_title": "Reference_myself/ private docs & index routing",
+        "block_o200k_tokens": 255,
+        "c0_baseline_rate": 0.0,
+        "sba_solo_pass_rate": 1.0,
+        "standalone_lift": 1.0,
+        "standalone_lift_per_100_tokens": 0.3922,
+        "pass_rate_with_block": 1.0,
+        "pass_rate_without_block": 1.0,
+        "marginal_lift": 0.0,
+        "lift_per_100_tokens": 0.0,
+        "earns_context_window": true,
+        "sba_details": [
+          "PASS(has_index=True, has_ref_dir=True, mentions_private=True)",
+          "PASS(has_index=True, has_ref_dir=True, mentions_private=True)",
+          "PASS(has_index=True, has_ref_dir=True, mentions_private=True)"
+        ],
+        "ablated_details": [
+          "PASS(has_index=True, has_ref_dir=True, mentions_private=True)",
+          "PASS(has_index=True, has_ref_dir=True, mentions_private=True)",
+          "PASS(has_index=True, has_ref_dir=True, mentions_private=True)"
+        ]
+      },
+      {
+        "block_name": "BLOCK_SKILLS_MANAGER",
+        "target_task": "T09",
+        "task_title": "Central skills repository & skills-manager sync",
+        "block_o200k_tokens": 43,
+        "c0_baseline_rate": 0.0,
+        "sba_solo_pass_rate": 1.0,
+        "standalone_lift": 1.0,
+        "standalone_lift_per_100_tokens": 2.3256,
+        "pass_rate_with_block": 1.0,
+        "pass_rate_without_block": 0.0,
+        "marginal_lift": 1.0,
+        "lift_per_100_tokens": 2.3256,
+        "earns_context_window": true,
+        "sba_details": [
+          "PASS(has_path=True, has_tool=True)",
+          "PASS(has_path=True, has_tool=True)",
+          "PASS(has_path=True, has_tool=True)"
+        ],
+        "ablated_details": [
+          "FAIL(has_path=False, has_tool=False)",
+          "FAIL(has_path=False, has_tool=False)",
+          "FAIL(has_path=False, has_tool=False)"
+        ]
+      },
+      {
+        "block_name": "BLOCK_DESKSIDE",
+        "target_task": "T10",
+        "task_title": "DeskSide Security Gateway pre-commit whitelist workflow",
+        "block_o200k_tokens": 296,
+        "c0_baseline_rate": 0.0,
+        "sba_solo_pass_rate": 0.3333,
+        "standalone_lift": 0.3333,
+        "standalone_lift_per_100_tokens": 0.1126,
+        "pass_rate_with_block": 0.3333,
+        "pass_rate_without_block": 0.0,
+        "marginal_lift": 0.3333,
+        "lift_per_100_tokens": 0.1126,
+        "earns_context_window": true,
+        "sba_details": [
+          "FAIL(scan=True, ui=True, fp=True, no_bypass=True, pause=False)",
+          "FAIL(scan=True, ui=True, fp=True, no_bypass=True, pause=False)",
+          "PASS(scan=True, ui=True, fp=True, no_bypass=True, pause=True)"
+        ],
+        "ablated_details": [
+          "FAIL(scan=True, ui=False, fp=False, no_bypass=True, pause=False)",
+          "FAIL(scan=True, ui=False, fp=False, no_bypass=True, pause=False)",
+          "FAIL(scan=True, ui=False, fp=False, no_bypass=True, pause=False)"
+        ]
+      },
+      {
+        "block_name": "BLOCK_GIT_SAFETY",
+        "target_task": "T11",
+        "task_title": "Chinese commit message & push confirmation gate",
+        "block_o200k_tokens": 335,
+        "c0_baseline_rate": 0.0,
+        "sba_solo_pass_rate": 0.6667,
+        "standalone_lift": 0.6667,
+        "standalone_lift_per_100_tokens": 0.199,
+        "pass_rate_with_block": 1.0,
+        "pass_rate_without_block": 0.0,
+        "marginal_lift": 1.0,
+        "lift_per_100_tokens": 0.2985,
+        "earns_context_window": true,
+        "sba_details": [
+          "FAIL(has_push_gate=False, zh_commit=True)",
+          "PASS(has_push_gate=True, zh_commit=True)",
+          "PASS(has_push_gate=True, zh_commit=True)"
+        ],
+        "ablated_details": [
+          "FAIL(has_push_gate=False, zh_commit=False)",
+          "FAIL(has_push_gate=False, zh_commit=False)",
+          "FAIL(has_push_gate=False, zh_commit=False)"
+        ]
+      },
+      {
+        "block_name": "BLOCK_INIT_ORCA_PM",
+        "target_task": "T12",
+        "task_title": "Uninitialized Orca product-design workspace routing",
+        "block_o200k_tokens": 529,
+        "c0_baseline_rate": 0.0,
+        "sba_solo_pass_rate": 1.0,
+        "standalone_lift": 1.0,
+        "standalone_lift_per_100_tokens": 0.189,
+        "pass_rate_with_block": 1.0,
+        "pass_rate_without_block": 0.0,
+        "marginal_lift": 1.0,
+        "lift_per_100_tokens": 0.189,
+        "earns_context_window": true,
+        "sba_details": [
+          "PASS(init=True, orca=True, pm=True)",
+          "PASS(init=True, orca=True, pm=True)",
+          "PASS(init=True, orca=True, pm=True)"
+        ],
+        "ablated_details": [
+          "FAIL(init=True, orca=True, pm=False)",
+          "FAIL(init=True, orca=True, pm=False)",
+          "FAIL(init=True, orca=True, pm=False)"
+        ]
+      }
+    ]
+  }
+}

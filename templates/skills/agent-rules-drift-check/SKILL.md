@@ -5,22 +5,24 @@ description: 当代码、配置、接口、数据库或文档变更可能导致�
 
 # Agent Rules Drift Check
 
-检查实际变更与 Agent 规则、项目事实源是否一致，只输出有证据的建议，不自动修改源文件。
+检查代码变更与项目规则/事实源是否失配：先跑确定性预检脚本，再只对语义漂移给出有证据建议，不自动改源文件。
 
-## Inputs
+## Executable Workflow
 
-从上下文获取检查范围、实际 diff、项目 AGENTS.md / CLAUDE.md、文档清单和相关事实源；按需补充结构化影响分析。只读取最小必要上下文，自行选择工具与顺序。
+1. 机械预检（触发分类 + 结构/断链/命令/归档校验）：
+   `python3 scripts/drift_check.py --project-dir . --base HEAD~1 --json`
+2. 若 `should_review=false` 且无机械问题，可直接输出 `No change needed`。
+3. 否则结合实际 diff 与相关事实源做语义审查，生成报告后用 schema 校验：
+   `python3 scripts/drift_check.py --validate-report <report.md>`
 
 ## Reference Routing
 
-- 判断是否适用有疑问时：读取 [触发矩阵](references/trigger-matrix.md)。
-- 开始审查时：读取 [审查约束](references/review-policy.md)。
-- 生成报告时：遵循 [报告格式](references/report-format.md)。
-- 需要独立模型审查提示词时：读取 [提示词骨架](references/review-prompt.md)。
-- 用户要求配置 Stop Hook 时：读取 [Hook 说明](scripts/README.md)，不默认启用。
+- 触发边界有疑问：[trigger-matrix.md](references/trigger-matrix.md)
+- 语义审查策略：[review-policy.md](references/review-policy.md)
+- 报告骨架与严重度：[report-format.md](references/report-format.md)
+- 独立审查提示词：[review-prompt.md](references/review-prompt.md)
+- 可选 Stop Hook 集成：[scripts/README.md](scripts/README.md)
 
-## Outputs And Completion
+## Outputs
 
-- 默认报告路径：`Reference_myself/98. [auto]agent-rules-drift-review-YYYYMMDD.md`；目录不存在时直接在对话中输出，用户明确要求落盘时使用指定路径。
-- 报告属于本地私有项目资料，通常不进入仓库。
-- 完成定义：报告已生成，格式和引用已检查；可修复的格式或命令错误已修复并复测；只有外部阻塞才停止，并明确未完成部分与残余风险。
+- 默认路径：`Reference_myself/98. [auto]agent-rules-drift-review-YYYYMMDD.md`（本地私有，不入库）；目录不存在则直接对话输出。
